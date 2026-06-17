@@ -5,8 +5,8 @@ const cipherDetails = {
   caesar: {
     title: "Caesar Cipher",
     sub: "Monoalphabetic Substitution Cipher",
-    themeRgb: "16, 185, 129", // Emerald
-    themeColor: "#10b981",
+    themeRgb: "0, 242, 255", // Neon Cyan
+    themeColor: "#00f2ff",
     definition: "The Caesar Cipher is one of the oldest and simplest encryption techniques. It is a monoalphabetic substitution cipher where each letter in the plaintext is shifted a fixed number of positions down the alphabet. For instance, with a shift of 3, 'A' becomes 'D', 'B' becomes 'E', and so on. The method is famously named after Julius Caesar, who used it to communicate securely with his generals.",
     features: [
       "Symmetric key structure (the shift amount is the key for both encrypt/decrypt).",
@@ -28,8 +28,8 @@ const cipherDetails = {
   playfair: {
     title: "Playfair Cipher",
     sub: "Polygraphic Substitution Cipher",
-    themeRgb: "6, 182, 212", // Cyan
-    themeColor: "#06b6d4",
+    themeRgb: "255, 0, 255", // Neon Magenta
+    themeColor: "#ff00ff",
     definition: "The Playfair Cipher was the first practical digraph substitution cipher. It encrypts pairs of letters (digraphs) rather than single letters, using a 5x5 grid generated from a secret keyword. Designed by Charles Wheatstone in 1854, it was named after Lord Playfair, who popularized its use. British and Allied forces used it during the Boer War and World War I for field tactical communications due to its speed.",
     features: [
       "Polygraphic cipher that processes pairs of letters (digraphs) to disrupt single-character frequencies.",
@@ -51,8 +51,8 @@ const cipherDetails = {
   hill: {
     title: "Hill Cipher",
     sub: "Polygraphic Substitution Cipher using Linear Algebra",
-    themeRgb: "99, 102, 241", // Indigo
-    themeColor: "#6366f1",
+    themeRgb: "173, 255, 47", // Neon Green
+    themeColor: "#adff2f",
     definition: "Invented by Lester S. Hill in 1929, the Hill Cipher is a polygraphic substitution cipher utilizing linear algebra. It represents blocks of letters as vectors and multiplies them by an invertible NxN key matrix (modulo 26). The matrix is the encryption key, and its modular inverse is the decryption key. It was the first cipher to handle block sizes larger than three characters effectively.",
     features: [
       "Block-oriented substitution mapping letter combinations to coordinates.",
@@ -74,8 +74,8 @@ const cipherDetails = {
   vigenere: {
     title: "Vigenère Cipher",
     sub: "Polyalphabetic Substitution Cipher",
-    themeRgb: "245, 158, 11", // Amber
-    themeColor: "#f59e0b",
+    themeRgb: "255, 170, 0", // Neon Orange/Amber
+    themeColor: "#ffaa00",
     definition: "The Vigenère Cipher is a method of encrypting alphabetic text by using a repeating keyword as a sequence of Caesar shifts. It uses the 'Tabula Recta'—a grid of 26 shifted Caesar alphabets. First described by Giovan Battista Bellaso in 1553, it was later misattributed to Blaise de Vigenère. For over 300 years, it was considered unbreakable and was known as 'le chiffre indéchiffrable' (the indecipherable cipher).",
     features: [
       "Polyalphabetic substitution cipher, applying different shifts cyclically.",
@@ -97,8 +97,8 @@ const cipherDetails = {
   railfence: {
     title: "Rail Fence Cipher",
     sub: "Classical Transposition Cipher",
-    themeRgb: "244, 63, 94", // Rose
-    themeColor: "#f43f5e",
+    themeRgb: "255, 77, 77", // Neon Red/Rose
+    themeColor: "#ff4d4d",
     definition: "The Rail Fence Cipher (also called the Zig-zag Cipher) is a form of transposition cipher. Instead of substituting letters, it changes their positions. The plaintext is written diagonally downwards on imaginary 'rails' of a fence, bouncing back up when reaching the bottom rail, and so on. The ciphertext is then read off row-by-row (rail-by-rail) from top to bottom.",
     features: [
       "Transposition cipher that scrambles letter positions while preserving their identities.",
@@ -1028,19 +1028,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-encrypt").addEventListener("click", performEncryption);
   document.getElementById("btn-decrypt").addEventListener("click", performDecryption);
   document.getElementById("btn-reset").addEventListener("click", performReset);
-
-  // Home & Lab View Transitions
-  document.getElementById("btn-enter-lab").addEventListener("click", () => {
-    document.getElementById("homepage-view").style.display = "none";
-    document.getElementById("lab-view").style.display = "block";
-    updateVisualizer();
-  });
-
-  document.getElementById("btn-back-home").addEventListener("click", (e) => {
-    e.preventDefault();
-    document.getElementById("lab-view").style.display = "none";
-    document.getElementById("homepage-view").style.display = "flex";
-  });
 
   // Message input typing listeners
   document.getElementById("text-input").addEventListener("input", () => {
